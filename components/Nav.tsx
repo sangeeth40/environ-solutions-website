@@ -1,17 +1,18 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import Wordmark from "./Wordmark";
-import { navLinks } from "@/lib/data";
+import { navLinks, company } from "@/lib/data";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 48);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -24,57 +25,65 @@ export default function Nav() {
   return (
     <header
       className={[
-        "fixed inset-x-0 top-0 z-50 transition-all duration-500",
+        "fixed inset-x-0 top-0 z-40 transition-all duration-500",
         scrolled
-          ? "bg-bone/85 backdrop-blur-md border-b border-ink/5"
+          ? "bg-abyss/70 backdrop-blur-xl border-b border-bone/[0.06]"
           : "bg-transparent",
       ].join(" ")}
     >
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+      <div className="mx-auto max-w-[1480px] px-6 lg:px-10">
         <div className="flex h-[72px] items-center justify-between">
-          <Link href="/" aria-label="Environ Solutions home" className="group">
-            <Wordmark />
+          <Link href="#top" aria-label="Environ Solutions" className="group flex items-center gap-3">
+            <div className="relative w-9 h-9 rounded-full overflow-hidden bg-[#F2F5F3]">
+              <Image
+                src="/environ_solutions_logo.png"
+                alt="Environ Solutions"
+                fill
+                sizes="36px"
+                className="object-contain p-1"
+              />
+            </div>
+            <div className="flex flex-col leading-none">
+              <span className="font-display text-[15px] tracking-tight text-bone">Environ</span>
+              <span className="body-mono text-[9px] text-bone-mute mt-0.5">SOLUTIONS · EST. {company.foundedYear}</span>
+            </div>
           </Link>
 
           <nav className="hidden md:flex items-center gap-10">
-            {navLinks.map((l) => (
+            {navLinks.map((l, i) => (
               <Link
                 key={l.href}
                 href={l.href}
-                className="text-[15px] text-ink/80 hover:text-ink link-underline"
+                className="text-[13px] text-bone/80 hover:text-emerald2 link-underline flex items-center gap-2 transition-colors"
               >
+                <span className="body-mono text-[10px] text-bone-mute">
+                  /0{i + 1}
+                </span>
                 {l.label}
               </Link>
             ))}
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[14px] text-bone hover:bg-ink/90 transition-colors duration-200 cursor-pointer"
-            >
-              Request a Survey
+            <ThemeToggle />
+            <Link href="#contact" className="btn-emerald text-[13px] py-2.5 px-4">
+              Request a survey
               <ArrowRight />
             </Link>
           </nav>
 
-          <button
-            aria-label="Toggle menu"
-            aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
-            className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/15 cursor-pointer"
-          >
-            <span className="sr-only">Menu</span>
-            <div className="relative h-3 w-5">
-              <span
-                className={`absolute left-0 top-0 h-px w-5 bg-ink transition-transform duration-300 ${
-                  open ? "translate-y-1.5 rotate-45" : ""
-                }`}
-              />
-              <span
-                className={`absolute left-0 bottom-0 h-px w-5 bg-ink transition-transform duration-300 ${
-                  open ? "-translate-y-1.5 -rotate-45" : ""
-                }`}
-              />
-            </div>
-          </button>
+          <div className="md:hidden flex items-center gap-3">
+            <ThemeToggle />
+            <button
+              aria-label="Toggle menu"
+              aria-expanded={open}
+              onClick={() => setOpen((v) => !v)}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-bone/15"
+            >
+              <span className="sr-only">Menu</span>
+              <div className="relative h-3 w-5">
+                <span className={`absolute left-0 top-0 h-px w-5 bg-bone transition-transform duration-300 ${open ? "translate-y-1.5 rotate-45" : ""}`} />
+                <span className={`absolute left-0 bottom-0 h-px w-5 bg-bone transition-transform duration-300 ${open ? "-translate-y-1.5 -rotate-45" : ""}`} />
+              </div>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -85,7 +94,7 @@ export default function Nav() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="md:hidden bg-bone border-t border-ink/5"
+            className="md:hidden bg-abyss-rise border-t border-bone/5"
           >
             <div className="mx-auto max-w-7xl px-6 py-8 flex flex-col gap-6">
               {navLinks.map((l) => (
@@ -93,17 +102,13 @@ export default function Nav() {
                   key={l.href}
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="font-serif italic text-3xl text-ink"
+                  className="font-display italic text-4xl text-bone"
                 >
                   {l.label}
                 </Link>
               ))}
-              <Link
-                href="/contact"
-                onClick={() => setOpen(false)}
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-[15px] text-bone"
-              >
-                Request a Survey
+              <Link href="#contact" onClick={() => setOpen(false)} className="btn-emerald justify-center">
+                Request a survey
                 <ArrowRight />
               </Link>
             </div>
@@ -120,7 +125,7 @@ function ArrowRight() {
       <path
         d="M2 7H12M12 7L7.5 2.5M12 7L7.5 11.5"
         stroke="currentColor"
-        strokeWidth="1.2"
+        strokeWidth="1.4"
         strokeLinecap="round"
         strokeLinejoin="round"
       />

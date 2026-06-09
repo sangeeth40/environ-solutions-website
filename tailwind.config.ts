@@ -9,61 +9,61 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: {
-          DEFAULT: "#0B1F33",
-          50: "#E6EAEF",
-          100: "#B8C2CC",
-          900: "#06121F",
+        // Tokens reference CSS variables so they swap with the theme.
+        abyss: {
+          DEFAULT: "rgb(var(--c-bg) / <alpha-value>)",
+          deep: "rgb(var(--c-bg-deep) / <alpha-value>)",
+          rise: "rgb(var(--c-surface) / <alpha-value>)",
+          mist: "rgb(var(--c-surface-2) / <alpha-value>)",
         },
-        aqua: {
-          DEFAULT: "#4FB3D9",
-          deep: "#0369A1",
-          mist: "#D6ECF5",
+        emerald2: {
+          DEFAULT: "rgb(var(--c-green) / <alpha-value>)",
+          deep: "rgb(var(--c-green-deep) / <alpha-value>)",
+          mist: "rgb(var(--c-green-mist) / <alpha-value>)",
+          glow: "rgb(var(--c-green-glow) / <alpha-value>)",
         },
         bone: {
-          DEFAULT: "#F5F1E8",
-          2: "#EFEADC",
-        },
-        muted: {
-          DEFAULT: "#5B6B7B",
-          soft: "#94A3B8",
+          DEFAULT: "rgb(var(--c-fg) / <alpha-value>)",
+          dim: "rgb(var(--c-fg-dim) / <alpha-value>)",
+          mute: "rgb(var(--c-muted) / <alpha-value>)",
+          steel: "rgb(var(--c-steel) / <alpha-value>)",
         },
       },
       fontFamily: {
-        serif: ["var(--font-display)", "ui-serif", "Georgia", "serif"],
+        display: ["var(--font-display)", "ui-serif", "Georgia", "serif"],
         sans: ["var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       letterSpacing: {
-        tightest: "-0.04em",
+        tightest: "-0.045em",
         snug: "-0.02em",
+        widest2: "0.32em",
       },
       fontSize: {
-        "display-1": ["clamp(2.75rem, 7vw, 6.5rem)", { lineHeight: "0.95", letterSpacing: "-0.04em" }],
-        "display-2": ["clamp(2.25rem, 5vw, 4.5rem)", { lineHeight: "1.02", letterSpacing: "-0.03em" }],
-        "display-3": ["clamp(1.75rem, 3.5vw, 3rem)", { lineHeight: "1.1", letterSpacing: "-0.02em" }],
-      },
-      boxShadow: {
-        soft: "0 1px 2px rgba(11,31,51,0.04), 0 8px 24px rgba(11,31,51,0.06)",
-        lift: "0 2px 4px rgba(11,31,51,0.06), 0 24px 48px rgba(11,31,51,0.10)",
+        "mega": ["clamp(3.5rem, 11vw, 12rem)", { lineHeight: "0.88", letterSpacing: "-0.045em" }],
+        "display-1": ["clamp(2.75rem, 7.5vw, 7.5rem)", { lineHeight: "0.92", letterSpacing: "-0.04em" }],
+        "display-2": ["clamp(2.25rem, 5vw, 4.75rem)", { lineHeight: "1.02", letterSpacing: "-0.03em" }],
+        "display-3": ["clamp(1.5rem, 3vw, 2.5rem)", { lineHeight: "1.15", letterSpacing: "-0.02em" }],
+        "eyebrow": ["0.72rem", { lineHeight: "1", letterSpacing: "0.32em" }],
       },
       animation: {
-        "wave-slow": "wave 14s ease-in-out infinite",
-        "wave-slower": "wave 22s ease-in-out infinite reverse",
-        float: "float 6s ease-in-out infinite",
-        shimmer: "shimmer 2.5s linear infinite",
+        "drift-slow": "drift 28s ease-in-out infinite",
+        "drift-slower": "drift 42s ease-in-out infinite reverse",
+        "shimmer": "shimmer 3.5s linear infinite",
+        "pulse-ring": "pulseRing 2.4s ease-out infinite",
       },
       keyframes: {
-        wave: {
-          "0%, 100%": { transform: "translateX(-2%)" },
-          "50%": { transform: "translateX(2%)" },
-        },
-        float: {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-10px)" },
+        drift: {
+          "0%, 100%": { transform: "translate3d(-2%, 1%, 0) scale(1.02)" },
+          "50%": { transform: "translate3d(2%, -1%, 0) scale(1.05)" },
         },
         shimmer: {
           "0%": { backgroundPosition: "-200% 0" },
           "100%": { backgroundPosition: "200% 0" },
+        },
+        pulseRing: {
+          "0%": { transform: "scale(0.6)", opacity: "0.8" },
+          "100%": { transform: "scale(1.8)", opacity: "0" },
         },
       },
     },

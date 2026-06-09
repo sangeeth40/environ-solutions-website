@@ -1,48 +1,36 @@
 "use client";
-
 import { motion } from "framer-motion";
-import Reveal from "./Reveal";
 import { certifications } from "@/lib/data";
 
 export default function Certifications() {
   return (
-    <section className="bg-bone py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="grid md:grid-cols-12 gap-y-10 md:gap-x-12 items-end">
-          <Reveal as="div" className="md:col-span-6">
-            <div className="text-[11px] uppercase tracking-[0.28em] text-muted">
-              Compliance
-            </div>
-            <h2 className="mt-5 font-serif text-display-2 text-ink">
-              Engineered to the <span className="italic">highest standards.</span>
-            </h2>
-          </Reveal>
-          <Reveal as="div" delay={0.1} className="md:col-span-6">
-            <p className="text-[16px] leading-relaxed text-muted max-w-md md:ml-auto">
-              Every plant, product and process we deliver is built and audited
-              against the international and Indian standards below.
+    <section className="relative bg-abyss py-24 md:py-32 border-t border-bone/[0.06]">
+      <div className="mx-auto max-w-[1480px] px-6 lg:px-10">
+        <div className="grid grid-cols-12 gap-8 items-center">
+          <div className="col-span-12 md:col-span-3">
+            <div className="section-label mb-4"><span>Compliance</span></div>
+            <p className="font-display text-display-3 leading-tight">
+              Built to <span className="display-italic text-emerald2">code</span>, by design.
             </p>
-          </Reveal>
-        </div>
-
-        <div className="mt-14 md:mt-20 grid grid-cols-2 md:grid-cols-3 gap-px bg-ink/10 border border-ink/10">
-          {certifications.map((c, i) => (
-            <motion.div
-              key={c.code}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.7, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="group bg-bone p-8 md:p-10 flex flex-col gap-2 hover:bg-bone-2 transition-colors duration-300"
-            >
-              <span className="font-serif text-2xl md:text-3xl text-ink">
-                {c.code}
-              </span>
-              <span className="text-[12px] uppercase tracking-[0.2em] text-muted">
-                {c.scope}
-              </span>
-            </motion.div>
-          ))}
+          </div>
+          <div className="col-span-12 md:col-span-9">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-px bg-bone/[0.08] border border-bone/[0.08] rounded-md overflow-hidden">
+              {certifications.map((c, i) => (
+                <motion.div
+                  key={c.code}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-10%" }}
+                  transition={{ duration: 0.6, delay: i * 0.05 }}
+                  className="bg-abyss-rise px-6 py-6 flex flex-col gap-2"
+                >
+                  <span className="body-mono text-emerald2 text-[10px]">CERT · 0{i + 1}</span>
+                  <span className="font-display text-[20px] tracking-tight">{c.code}</span>
+                  <span className="text-bone-mute text-[12.5px]">{c.scope}</span>
+                </motion.div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
