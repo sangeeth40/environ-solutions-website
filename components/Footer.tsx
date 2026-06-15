@@ -17,7 +17,7 @@ export default function Footer() {
       <div className="mx-auto max-w-[1480px] px-6 lg:px-10 pb-10">
         <div className="hairline mb-12" />
 
-        <div className="grid grid-cols-12 gap-8">
+        <div className="grid grid-cols-12 gap-y-10 md:gap-8">
           <div className="col-span-12 md:col-span-5">
             <p className="font-display text-display-3 leading-tight max-w-md">
               Clean water. <span className="display-italic text-emerald2">Sustainable</span> future.
@@ -39,10 +39,10 @@ export default function Footer() {
 
           <div className="col-span-6 md:col-span-4">
             <div className="body-mono text-bone-mute text-[10px] mb-5">Direct lines</div>
-            <ul className="space-y-3 text-[14px]">
+            <ul className="space-y-3 text-[13px] sm:text-[14px] break-words">
               <li><a href={`tel:${company.contact.phoneRaw}`} className="link-underline hover:text-emerald2">{company.contact.phone}</a></li>
-              <li><a href={`mailto:${company.contact.emailSales}`} className="link-underline hover:text-emerald2">{company.contact.emailSales}</a></li>
-              <li><a href={`mailto:${company.contact.emailSupport}`} className="link-underline hover:text-emerald2">{company.contact.emailSupport}</a></li>
+              <li><a href={`mailto:${company.contact.emailSales}`} className="link-underline hover:text-emerald2 break-all">{company.contact.emailSales}</a></li>
+              <li><a href={`mailto:${company.contact.emailSupport}`} className="link-underline hover:text-emerald2 break-all">{company.contact.emailSupport}</a></li>
               <li><a href={company.contact.linkedin} target="_blank" rel="noreferrer" className="link-underline hover:text-emerald2">LinkedIn ↗</a></li>
             </ul>
           </div>

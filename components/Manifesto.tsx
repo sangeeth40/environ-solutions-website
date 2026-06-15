@@ -57,7 +57,7 @@ export default function Manifesto() {
       />
 
       <div className="mx-auto max-w-[1480px] px-6 lg:px-10 relative">
-        <div className="grid grid-cols-12 gap-8">
+        <div className="grid grid-cols-12 gap-y-10 md:gap-8">
           <div className="col-span-12 md:col-span-3">
             <div className="section-label mb-6">
               <span>Practice · 01</span>

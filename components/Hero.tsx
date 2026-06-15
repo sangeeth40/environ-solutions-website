@@ -1,7 +1,6 @@
 "use client";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { heroMeta } from "@/lib/data";
 import { useTheme } from "@/lib/useTheme";
 
 export default function Hero() {
@@ -15,10 +14,16 @@ export default function Hero() {
   const yMedia = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
   const yTitle = useTransform(scrollYProgress, [0, 1], ["0%", "-25%"]);
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+  // object-contain fits the full poster; tiny scroll-parallax zoom keeps it alive.
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.04]);
 
-  const poster =
+  // Desktop landscape and mobile portrait versions per theme.
+  const posterDesktop =
     theme === "light" ? "/hero-poster-light.png" : "/hero-poster-dark.png";
+  const posterMobile =
+    theme === "light"
+      ? "/hero-poster-mobile-light.png"
+      : "/hero-poster-mobile-dark.png";
 
   return (
     <section
@@ -31,20 +36,17 @@ export default function Hero() {
         style={{ y: yMedia, scale }}
         className="absolute inset-0 will-change-transform"
       >
-        <video
-          key={poster}
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster={poster}
-          className="w-full h-full object-cover"
-        >
-          <source
-            src="https://videos.pexels.com/video-files/3997798/3997798-uhd_2560_1440_25fps.mp4"
-            type="video/mp4"
+        {/* Theme-aware poster — different composition for mobile (portrait,
+            island in lower half) vs desktop (landscape, island on the right). */}
+        <picture key={`${posterDesktop}|${posterMobile}`}>
+          <source media="(max-width: 767px)" srcSet={posterMobile} />
+          <img
+            src={posterDesktop}
+            alt="A miniature floating-island reverse-osmosis plant"
+            className="w-full h-full object-cover object-center md:object-[58%_center] select-none pointer-events-none"
+            draggable={false}
           />
-        </video>
+        </picture>
       </motion.div>
 
       {/* Cinematic gradient veils (theme-aware) */}
@@ -59,7 +61,7 @@ export default function Hero() {
       {/* Content */}
       <motion.div
         style={{ y: yTitle, opacity }}
-        className="relative z-10 mx-auto max-w-[1480px] h-full px-6 lg:px-10 flex flex-col justify-between pt-32 pb-12"
+        className="relative z-10 mx-auto max-w-[1480px] h-full px-6 lg:px-10 flex flex-col justify-start pt-28 sm:pt-32 pb-10 sm:pb-12"
       >
         {/* Top eyebrow row */}
         <motion.div
@@ -69,24 +71,27 @@ export default function Hero() {
           className="flex items-center justify-between text-bone-dim"
         >
           <div className="section-label">
-            <span>A Water Engineering Practice · Kochi, India</span>
+            <span className="hidden sm:inline">
+              A Water Engineering Practice · Kochi, India
+            </span>
+            <span className="sm:hidden">Water Engineering · Kochi</span>
           </div>
           <div className="hidden md:flex items-center gap-3 body-mono text-bone-mute">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full rounded-full bg-emerald2 opacity-75 animate-pulse-ring" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald2" />
             </span>
-            <span>Onsite — 12 active sites today</span>
           </div>
         </motion.div>
 
-        {/* Headline */}
-        <div className="max-w-[1300px]">
-          <h1 className="font-display text-display-1 text-bone leading-[0.92]">
+        {/* Headline — on mobile sits in the empty TOP HALF of the poster, centered
+            to match the floating island below; on desktop sits in the left empty-sky column. */}
+        <div className="w-full md:w-[44%] md:mr-auto text-center md:text-left mt-6 sm:mt-10 md:mt-[26vh]">
+          <h1 className="font-display text-[clamp(1.85rem,8vw,2.35rem)] sm:text-[clamp(2.25rem,4vw,3.5rem)] text-bone leading-[1.05] sm:leading-[1.02] tracking-tightest">
             {["Engineering", "water."].map((w, i) => (
               <span
                 key={i}
-                className="inline-block overflow-hidden align-bottom"
+                className="inline-block overflow-hidden align-bottom pb-[0.18em]"
               >
                 <motion.span
                   initial={{ y: "110%" }}
@@ -106,7 +111,7 @@ export default function Hero() {
             {["Sustaining", "tomorrow."].map((w, i) => (
               <span
                 key={i}
-                className="inline-block overflow-hidden align-bottom"
+                className="inline-block overflow-hidden align-bottom pb-[0.18em]"
               >
                 <motion.span
                   initial={{ y: "110%" }}
@@ -124,22 +129,11 @@ export default function Hero() {
             ))}
           </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 2.4, duration: 0.9 }}
-            className="mt-8 max-w-xl text-[15px] md:text-[17px] text-bone-dim leading-relaxed"
-          >
-            We design, manufacture and maintain water treatment, wastewater, RO
-            and swimming-pool systems for India's industries and communities —
-            engineered end-to-end, under one accountable team.
-          </motion.p>
-
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 2.55, duration: 0.9 }}
-            className="mt-10 flex flex-wrap items-center gap-4"
+            className="mt-10 flex flex-wrap items-center gap-4 justify-center md:justify-start"
           >
             <a href="#services" className="btn-emerald" data-cursor="hover">
               See our practice
@@ -151,33 +145,14 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Bottom meta strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2.7, duration: 0.9 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-px bg-bone/[0.08] border border-bone/[0.08] rounded-md overflow-hidden"
-        >
-          {heroMeta.map((m) => (
-            <div
-              key={m.k}
-              className="bg-abyss-deep/60 backdrop-blur-sm px-5 py-4"
-            >
-              <div className="body-mono text-bone-mute text-[10px]">{m.k}</div>
-              <div className="mt-1 font-display text-[18px] tracking-tight text-bone">
-                {m.v}
-              </div>
-            </div>
-          ))}
-        </motion.div>
       </motion.div>
 
-      {/* Scroll cue */}
+      {/* Scroll cue — desktop only (mobile has the metadata strip at the bottom already) */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 3.0, duration: 1 }}
-        className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2"
+        className="hidden md:flex absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex-col items-center gap-2"
       >
         <span className="body-mono text-bone-mute text-[9px]">Scroll</span>
         <span className="block h-12 w-px bg-gradient-to-b from-emerald2 to-transparent" />

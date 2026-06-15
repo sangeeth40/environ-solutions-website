@@ -16,20 +16,20 @@ export default function Capabilities() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
 
   return (
-    <section ref={ref} className="relative bg-abyss py-32 md:py-48">
+    <section ref={ref} className="relative bg-abyss py-20 md:py-24">
       <div className="mx-auto max-w-[1480px] px-6 lg:px-10">
-        <div className="mb-20">
+        <div className="mb-8 md:mb-10">
           <div className="section-label mb-6"><span>Practice · 04</span></div>
           <h2 className="font-display text-display-1 max-w-4xl leading-[0.95]">
             One team, the <span className="display-italic text-emerald2">whole</span> lifecycle.
           </h2>
         </div>
 
-        <div className="grid grid-cols-12 gap-8">
+        <div className="grid grid-cols-12 gap-y-10 md:gap-8">
           {/* Sticky media column */}
           <div className="hidden md:block md:col-span-6">
-            <div className="sticky top-32">
-              <div className="relative aspect-[4/5] rounded-md overflow-hidden border border-bone/[0.08]">
+            <div className="sticky top-24">
+              <div className="relative aspect-[41/40] rounded-md overflow-hidden border border-bone/[0.08]">
                 {phases.map((src, i) => (
                   <Phase key={src} src={src} i={i} total={phases.length} progress={scrollYProgress} />
                 ))}

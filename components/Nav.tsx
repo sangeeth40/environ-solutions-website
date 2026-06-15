@@ -45,7 +45,8 @@ export default function Nav() {
             </div>
             <div className="flex flex-col leading-none">
               <span className="font-display text-[15px] tracking-tight text-bone">Environ</span>
-              <span className="body-mono text-[9px] text-bone-mute mt-0.5">SOLUTIONS · EST. {company.foundedYear}</span>
+              <span className="hidden sm:block body-mono text-[9px] text-bone-mute mt-0.5 whitespace-nowrap">SOLUTIONS · EST. {company.foundedYear}</span>
+              <span className="sm:hidden body-mono text-[9px] text-bone-mute mt-0.5 whitespace-nowrap">SOLUTIONS</span>
             </div>
           </Link>
 
@@ -90,27 +91,90 @@ export default function Nav() {
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="md:hidden bg-abyss-rise border-t border-bone/5"
+            key="drawer"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="md:hidden fixed inset-x-0 top-[72px] bottom-0 z-30 bg-abyss/95 backdrop-blur-2xl border-t border-bone/[0.06] overflow-y-auto"
           >
-            <div className="mx-auto max-w-7xl px-6 py-8 flex flex-col gap-6">
-              {navLinks.map((l) => (
+            <div className="px-6 pt-6 pb-10 flex flex-col min-h-full">
+              <div className="body-mono text-[10px] text-bone-mute mb-2">Menu</div>
+              <div className="hairline-emerald w-12 mb-2" />
+
+              <nav className="mt-2 -mx-6">
+                {navLinks.map((l, i) => (
+                  <motion.div
+                    key={l.href}
+                    initial={{ opacity: 0, x: -16 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.06 + i * 0.06, duration: 0.5, ease: [0.2, 0.7, 0.2, 1] }}
+                  >
+                    <Link
+                      href={l.href}
+                      onClick={() => setOpen(false)}
+                      className="group flex items-center justify-between px-6 py-5 border-b border-bone/[0.08] active:bg-bone/[0.03] transition-colors"
+                    >
+                      <div className="flex items-baseline gap-4">
+                        <span className="body-mono text-emerald2 text-[10px]">/0{i + 1}</span>
+                        <span className="font-sans font-light tracking-snug text-[24px] leading-none text-bone group-hover:text-emerald2 transition-colors">
+                          {l.label}
+                        </span>
+                      </div>
+                      <ArrowRight />
+                    </Link>
+                  </motion.div>
+                ))}
+              </nav>
+
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.06 + navLinks.length * 0.06, duration: 0.5 }}
+                className="mt-8"
+              >
                 <Link
-                  key={l.href}
-                  href={l.href}
+                  href="#contact"
                   onClick={() => setOpen(false)}
-                  className="font-display italic text-4xl text-bone"
+                  className="btn-emerald w-full justify-center text-[14px]"
                 >
-                  {l.label}
+                  Request a survey
+                  <ArrowRight />
                 </Link>
-              ))}
-              <Link href="#contact" onClick={() => setOpen(false)} className="btn-emerald justify-center">
-                Request a survey
-                <ArrowRight />
-              </Link>
+              </motion.div>
+
+              <div className="mt-auto pt-12">
+                <div className="hairline mb-6" />
+                <div className="grid grid-cols-2 gap-y-6 gap-x-4">
+                  <div>
+                    <div className="body-mono text-emerald2 text-[9px] mb-2">Direct line</div>
+                    <a
+                      href={`tel:${company.contact.phoneRaw}`}
+                      onClick={() => setOpen(false)}
+                      className="block font-sans font-light text-[14px] tracking-tight text-bone hover:text-emerald2 transition-colors"
+                    >
+                      {company.contact.phone}
+                    </a>
+                  </div>
+                  <div>
+                    <div className="body-mono text-emerald2 text-[9px] mb-2">Studio</div>
+                    <p className="font-sans font-light text-[14px] tracking-tight text-bone leading-snug">
+                      {company.hq.city}<br />
+                      {company.hq.state}
+                    </p>
+                  </div>
+                  <div className="col-span-2">
+                    <div className="body-mono text-emerald2 text-[9px] mb-2">Enquiries</div>
+                    <a
+                      href={`mailto:${company.contact.emailSales}`}
+                      onClick={() => setOpen(false)}
+                      className="block font-sans font-light text-[14px] tracking-tight text-bone hover:text-emerald2 transition-colors break-all"
+                    >
+                      {company.contact.emailSales}
+                    </a>
+                  </div>
+                </div>
+              </div>
             </div>
           </motion.div>
         )}

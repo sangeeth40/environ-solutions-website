@@ -6,7 +6,7 @@ export default function Certifications() {
   return (
     <section className="relative bg-abyss py-24 md:py-32 border-t border-bone/[0.06]">
       <div className="mx-auto max-w-[1480px] px-6 lg:px-10">
-        <div className="grid grid-cols-12 gap-8 items-center">
+        <div className="grid grid-cols-12 gap-y-10 md:gap-8 md:items-center">
           <div className="col-span-12 md:col-span-3">
             <div className="section-label mb-4"><span>Compliance</span></div>
             <p className="font-display text-display-3 leading-tight">

@@ -320,17 +320,43 @@ body {
   background: linear-gradient(to right, rgb(var(--c-bg-deep) / 0.5), transparent);
 }
 
-/* Hero — light mode: soft directional washes that protect the headline / metadata
-   while keeping the poster and video clearly visible on the right side of the frame. */
+/* Hero — light mode: keep the poster CLEAN — no fogginess.
+   Only a whisper of seam-fades at the very top and very bottom so the page
+   bleeds into the section above/below; no center wash at all. */
 [data-theme="light"] .veil-vignette {
-  background: radial-gradient(ellipse at center, transparent 55%, rgb(var(--c-bg) / 0.45) 95%);
+  background: transparent;
 }
 [data-theme="light"] .veil-vertical {
-  background: linear-gradient(to bottom, rgb(var(--c-bg) / 0.08), transparent 35%, rgb(var(--c-bg) / 0.6) 92%, rgb(var(--c-bg)));
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    transparent 80%,
+    rgb(var(--c-bg) / 0.55) 95%,
+    rgb(var(--c-bg))
+  );
 }
 [data-theme="light"] .veil-horizontal {
-  /* protect the left side where the headline sits */
-  background: linear-gradient(to right, rgb(var(--c-bg) / 0.62), rgb(var(--c-bg) / 0.18) 55%, transparent 80%);
+  background: transparent;
+}
+
+/* Mobile light-mode hero: same approach — no fogginess. The headline is now
+   right-aligned over the bone sky portion of the poster where contrast is fine. */
+@media (max-width: 639px) {
+  [data-theme="light"] .veil-vertical {
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      transparent 78%,
+      rgb(var(--c-bg) / 0.6) 94%,
+      rgb(var(--c-bg))
+    );
+  }
+  [data-theme="light"] .veil-horizontal {
+    background: transparent;
+  }
+  [data-theme="light"] .veil-vignette {
+    background: transparent;
+  }
 }
 
 /* Manifesto vignette */
