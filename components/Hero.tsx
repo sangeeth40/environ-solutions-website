@@ -61,32 +61,13 @@ export default function Hero() {
       {/* Content */}
       <motion.div
         style={{ y: yTitle, opacity }}
-        className="relative z-10 mx-auto max-w-[1480px] h-full px-6 lg:px-10 flex flex-col justify-start pt-28 sm:pt-32 pb-10 sm:pb-12"
+        className="relative z-10 mx-auto max-w-[1480px] h-full px-6 lg:px-10 flex flex-col justify-start pt-24 md:pt-32 pb-10 sm:pb-12"
       >
         {/* Top eyebrow row */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.8, duration: 0.9, ease: [0.2, 0.7, 0.2, 1] }}
-          className="flex items-center justify-between text-bone-dim"
-        >
-          <div className="section-label">
-            <span className="hidden sm:inline">
-              A Water Engineering Practice · Kochi, India
-            </span>
-            <span className="sm:hidden">Water Engineering · Kochi</span>
-          </div>
-          <div className="hidden md:flex items-center gap-3 body-mono text-bone-mute">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full rounded-full bg-emerald2 opacity-75 animate-pulse-ring" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald2" />
-            </span>
-          </div>
-        </motion.div>
 
         {/* Headline — on mobile sits in the empty TOP HALF of the poster, centered
             to match the floating island below; on desktop sits in the left empty-sky column. */}
-        <div className="w-full md:w-[44%] md:mr-auto text-center md:text-left mt-6 sm:mt-10 md:mt-[26vh]">
+        <div className="w-full md:w-[44%] md:mr-auto text-center md:text-left mt-3 md:mt-[26vh]">
           <h1 className="font-display text-[clamp(1.85rem,8vw,2.35rem)] sm:text-[clamp(2.25rem,4vw,3.5rem)] text-bone leading-[1.05] sm:leading-[1.02] tracking-tightest">
             {["Engineering", "water."].map((w, i) => (
               <span
@@ -133,7 +114,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 2.55, duration: 0.9 }}
-            className="mt-10 flex flex-wrap items-center gap-4 justify-center md:justify-start"
+            className="mt-6 md:mt-10 flex flex-wrap items-center gap-3 md:gap-4 justify-center md:justify-start"
           >
             <a href="#services" className="btn-emerald" data-cursor="hover">
               See our practice
@@ -144,7 +125,6 @@ export default function Hero() {
             </a>
           </motion.div>
         </div>
-
       </motion.div>
 
       {/* Scroll cue — desktop only (mobile has the metadata strip at the bottom already) */}

@@ -23,6 +23,7 @@ export default function Nav() {
   }, [open]);
 
   return (
+    <>
     <header
       className={[
         "fixed inset-x-0 top-0 z-40 transition-all duration-500",
@@ -88,7 +89,8 @@ export default function Nav() {
         </div>
       </div>
 
-      <AnimatePresence>
+    </header>
+    <AnimatePresence>
         {open && (
           <motion.div
             key="drawer"
@@ -96,7 +98,7 @@ export default function Nav() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="md:hidden fixed inset-x-0 top-[72px] bottom-0 z-30 bg-abyss/95 backdrop-blur-2xl border-t border-bone/[0.06] overflow-y-auto"
+            className="md:hidden fixed inset-x-0 top-[72px] bottom-0 z-40 bg-abyss/95 backdrop-blur-2xl border-t border-bone/[0.06] overflow-y-auto"
           >
             <div className="px-6 pt-6 pb-10 flex flex-col min-h-full">
               <div className="body-mono text-[10px] text-bone-mute mb-2">Menu</div>
@@ -179,7 +181,7 @@ export default function Nav() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }
 
