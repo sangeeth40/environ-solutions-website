@@ -51,27 +51,28 @@ export default function Nav() {
             </div>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-10">
+          <nav className="hidden lg:flex items-center gap-5 lg:gap-7 xl:gap-10">
             {navLinks.map((l, i) => (
               <Link
                 key={l.href}
                 href={l.href}
-                className="text-[13px] text-bone/80 hover:text-emerald2 link-underline flex items-center gap-2 transition-colors"
+                className="text-[12px] lg:text-[13px] text-bone/80 hover:text-emerald2 link-underline flex items-center gap-1.5 lg:gap-2 transition-colors whitespace-nowrap"
               >
-                <span className="body-mono text-[10px] text-bone-mute">
+                <span className="body-mono text-[9px] lg:text-[10px] text-bone-mute">
                   /0{i + 1}
                 </span>
                 {l.label}
               </Link>
             ))}
             <ThemeToggle />
-            <Link href="#contact" className="btn-emerald text-[13px] py-2.5 px-4">
-              Request a survey
+            <Link href="#contact" className="btn-emerald text-[12px] lg:text-[13px] py-2 lg:py-2.5 px-3 lg:px-4 whitespace-nowrap">
+              <span className="hidden xl:inline">Request a survey</span>
+              <span className="xl:hidden">Survey</span>
               <ArrowRight />
             </Link>
           </nav>
 
-          <div className="md:hidden flex items-center gap-3">
+          <div className="lg:hidden flex items-center gap-3">
             <ThemeToggle />
             <button
               aria-label="Toggle menu"
@@ -98,7 +99,7 @@ export default function Nav() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="md:hidden fixed inset-x-0 top-[72px] bottom-0 z-40 bg-abyss/95 backdrop-blur-2xl border-t border-bone/[0.06] overflow-y-auto"
+            className="lg:hidden fixed inset-x-0 top-[72px] bottom-0 z-40 bg-abyss/95 backdrop-blur-2xl border-t border-bone/[0.06] overflow-y-auto"
           >
             <div className="px-6 pt-6 pb-10 flex flex-col min-h-full">
               <div className="body-mono text-[10px] text-bone-mute mb-2">Menu</div>

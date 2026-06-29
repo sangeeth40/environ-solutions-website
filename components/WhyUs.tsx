@@ -10,7 +10,7 @@ export default function WhyUs() {
   const y2 = useTransform(scrollYProgress, [0, 1], ["12%", "-12%"]);
 
   return (
-    <section ref={ref} className="relative bg-abyss py-32 md:py-48 overflow-hidden">
+    <section id="why-us" ref={ref} className="relative bg-abyss py-32 md:py-48 overflow-hidden">
       <div className="mx-auto max-w-[1480px] px-6 lg:px-10">
         <div className="grid grid-cols-12 gap-y-12 md:gap-10">
           {/* Image collage */}

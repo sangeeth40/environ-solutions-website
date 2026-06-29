@@ -24,13 +24,14 @@ export default function Numbers() {
       <div ref={ref} className="relative mx-auto max-w-[1480px] px-6 lg:px-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
           <div>
-            <div className="section-label mb-6"><span>Practice · 03</span></div>
             <h2 className="font-display text-display-2 max-w-2xl">
-              Counted, audited and <span className="display-italic text-emerald2">documented</span>.
+              Counted, audited and{" "}
+              <span className="display-italic text-emerald2">documented</span>.
             </h2>
           </div>
           <p className="max-w-sm text-bone-dim text-[15px] leading-relaxed">
-            Numbers that compound — drawn from plants that are still running today.
+            Numbers that compound — drawn from plants that are still running
+            today.
           </p>
         </div>
 
@@ -44,7 +45,21 @@ export default function Numbers() {
   );
 }
 
-function Tile({ v, suffix, label, k, delay, active }: { v: number; suffix: string; label: string; k: string; delay: number; active: boolean }) {
+function Tile({
+  v,
+  suffix,
+  label,
+  k,
+  delay,
+  active,
+}: {
+  v: number;
+  suffix: string;
+  label: string;
+  k: string;
+  delay: number;
+  active: boolean;
+}) {
   const [display, setDisplay] = useState(0);
   const mv = useMotionValue(0);
 

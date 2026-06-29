@@ -8,6 +8,12 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      screens: {
+        // "True desktop" — landscape orientation AND >= 1024px wide.
+        // Used by the hero so iPad-Pro-portrait (1024×1366) keeps the
+        // mobile-portrait composition instead of flipping to desktop layout.
+        lscape: { raw: "(min-width: 1024px) and (orientation: landscape)" },
+      },
       colors: {
         // Tokens reference CSS variables so they swap with the theme.
         abyss: {

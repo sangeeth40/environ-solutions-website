@@ -36,14 +36,19 @@ export default function Hero() {
         style={{ y: yMedia, scale }}
         className="absolute inset-0 will-change-transform"
       >
-        {/* Theme-aware poster — different composition for mobile (portrait,
-            island in lower half) vs desktop (landscape, island on the right). */}
+        {/* Theme-aware poster — portrait composition for mobile + tablet portrait
+            (island in lower half), landscape composition for desktop (island on the right).
+            Tablet portrait covers iPad Pro 12.9" via the orientation media query.
+            Light-mode mobile/tablet shifts the island ~10% leftward via object-position. */}
         <picture key={`${posterDesktop}|${posterMobile}`}>
-          <source media="(max-width: 767px)" srcSet={posterMobile} />
+          <source
+            media="(max-width: 1023px), (orientation: portrait) and (max-width: 1366px)"
+            srcSet={posterMobile}
+          />
           <img
             src={posterDesktop}
             alt="A miniature floating-island reverse-osmosis plant"
-            className="w-full h-full object-cover object-center md:object-[58%_center] select-none pointer-events-none"
+            className={`w-full h-full object-cover object-center lscape:object-[58%_center] select-none pointer-events-none`}
             draggable={false}
           />
         </picture>
@@ -54,21 +59,28 @@ export default function Hero() {
       <div className="absolute inset-0 veil-vertical" />
       <div className="absolute inset-0 veil-horizontal" />
 
-      {/* Atmospheric emerald glow */}
-      <div className="absolute -top-32 -right-20 h-[40rem] w-[40rem] rounded-full bg-emerald2/20 blob animate-drift-slow" />
-      <div className="absolute -bottom-40 -left-20 h-[36rem] w-[36rem] rounded-full bg-emerald2-mist/10 blob animate-drift-slower" />
+      {/* Atmospheric emerald glow — only in light theme, where the poster's
+          warm bone sky welcomes a soft accent. In dark theme the poster stays
+          crystal-clear (no fogginess). */}
+      {theme === "light" && (
+        <>
+          <div className="absolute -top-32 -right-20 h-[40rem] w-[40rem] rounded-full bg-emerald2/20 blob animate-drift-slow" />
+          <div className="absolute -bottom-40 -left-20 h-[36rem] w-[36rem] rounded-full bg-emerald2-mist/10 blob animate-drift-slower" />
+        </>
+      )}
 
       {/* Content */}
       <motion.div
         style={{ y: yTitle, opacity }}
-        className="relative z-10 mx-auto max-w-[1480px] h-full px-6 lg:px-10 flex flex-col justify-start pt-24 md:pt-32 pb-10 sm:pb-12"
+        className="relative z-10 mx-auto max-w-[1480px] h-full px-6 lg:px-10 flex flex-col justify-start pt-24 md:pt-28 lscape:pt-32 pb-10 sm:pb-12"
       >
         {/* Top eyebrow row */}
 
-        {/* Headline — on mobile sits in the empty TOP HALF of the poster, centered
-            to match the floating island below; on desktop sits in the left empty-sky column. */}
-        <div className="w-full md:w-[44%] md:mr-auto text-center md:text-left mt-3 md:mt-[26vh]">
-          <h1 className="font-display text-[clamp(1.85rem,8vw,2.35rem)] sm:text-[clamp(2.25rem,4vw,3.5rem)] text-bone leading-[1.05] sm:leading-[1.02] tracking-tightest">
+        {/* Headline — on mobile + tablet portrait sits in the empty TOP HALF of
+            the poster, centered to match the floating island below; on landscape
+            desktop sits in the left empty-sky column. */}
+        <div className="w-full lscape:w-[44%] lscape:mr-auto text-center lscape:text-left mt-3 md:mt-6 lscape:mt-[26vh]">
+          <h1 className="font-display text-[clamp(1.85rem,8vw,2.35rem)] md:text-[clamp(2.75rem,5.5vw,4.25rem)] lscape:text-[clamp(2.25rem,4vw,3.5rem)] text-bone leading-[1.05] md:leading-[1.02] tracking-tightest">
             {["Engineering", "water."].map((w, i) => (
               <span
                 key={i}
@@ -114,13 +126,13 @@ export default function Hero() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 2.55, duration: 0.9 }}
-            className="mt-6 md:mt-10 flex flex-wrap items-center gap-3 md:gap-4 justify-center md:justify-start"
+            className="mt-6 md:mt-8 lscape:mt-10 flex flex-wrap items-center gap-3 md:gap-4 justify-center lscape:justify-start"
           >
-            <a href="#services" className="btn-emerald" data-cursor="hover">
+            <a href="#services" className="btn-emerald md:text-[15px] md:px-6 md:py-3.5" data-cursor="hover">
               See our practice
               <ArrowDown />
             </a>
-            <a href="#contact" className="btn-ghost" data-cursor="hover">
+            <a href="#contact" className="btn-ghost md:text-[15px] md:px-6 md:py-3.5" data-cursor="hover">
               Request a site survey
             </a>
           </motion.div>
@@ -132,7 +144,7 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 3.0, duration: 1 }}
-        className="hidden md:flex absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex-col items-center gap-2"
+        className="hidden lscape:flex absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex-col items-center gap-2"
       >
         <span className="body-mono text-bone-mute text-[9px]">Scroll</span>
         <span className="block h-12 w-px bg-gradient-to-b from-emerald2 to-transparent" />

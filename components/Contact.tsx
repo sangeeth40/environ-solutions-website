@@ -1,6 +1,6 @@
 "use client";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { company } from "@/lib/data";
 
 export default function Contact() {
@@ -93,37 +93,106 @@ function Block({ label, children }: { label: string; children: React.ReactNode }
 }
 
 function ContactForm() {
+  const [status, setStatus] = useState<
+    "idle" | "sending" | "success" | "error"
+  >("idle");
+  const [errorMsg, setErrorMsg] = useState<string>("");
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (status === "sending") return;
+
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    const data = Object.fromEntries(fd.entries());
+
+    setStatus("sending");
+    setErrorMsg("");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.ok) {
+        throw new Error(json?.error || `Request failed (${res.status})`);
+      }
+      setStatus("success");
+      form.reset();
+    } catch (err: any) {
+      setStatus("error");
+      setErrorMsg(err?.message || "Something went wrong.");
+    }
+  }
+
   return (
     <form
-      action={`mailto:${company.contact.emailSales}`}
-      method="post"
-      encType="text/plain"
+      onSubmit={onSubmit}
+      noValidate
       className="mt-12 space-y-px bg-bone/[0.08] border border-bone/[0.08] rounded-md overflow-hidden"
     >
-      <Field name="name" label="Name" placeholder="Your full name" />
+      {/* Honeypot — must stay empty. Hidden from real users, visible to bots. */}
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        className="hidden"
+        aria-hidden
+      />
+
+      <Field name="name" label="Name" placeholder="Your full name" required />
       <Field name="organisation" label="Organisation" placeholder="Company or facility" />
       <Field name="phone" label="Phone" placeholder="+91" />
-      <Field name="email" label="Email" placeholder="you@company.com" type="email" />
-      <SelectField name="scope" label="Scope" options={[
+      <Field name="email" label="Email" placeholder="you@company.com" type="email" required />
+      <SelectField name="scope" label="Scope" required options={[
         "RO Plant", "Wastewater · ETP / STP", "Water Treatment Plant",
         "Swimming Pool System", "AMC / Service", "Other"
       ]} />
       <TextareaField name="brief" label="Brief" placeholder="Capacity, location, timeline..." />
 
       <div className="bg-abyss-rise px-5 py-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-        <p className="body-mono text-bone-mute text-[10px]">
-          We will respond within 1 working day.
+        <p
+          className="body-mono text-[10px]"
+          aria-live="polite"
+          style={{
+            color:
+              status === "success"
+                ? "rgb(var(--c-green))"
+                : status === "error"
+                ? "#FF6E6E"
+                : "rgb(var(--c-muted))",
+          }}
+        >
+          {status === "success"
+            ? "Thank you — your enquiry is on its way."
+            : status === "error"
+            ? `Couldn't send: ${errorMsg}`
+            : status === "sending"
+            ? "Sending…"
+            : "We will respond within 1 working day."}
         </p>
-        <button type="submit" className="btn-emerald self-start sm:self-auto" data-cursor="hover">
-          Send enquiry
-          <ArrowRight />
+        <button
+          type="submit"
+          disabled={status === "sending" || status === "success"}
+          className="btn-emerald self-start sm:self-auto disabled:opacity-60 disabled:cursor-not-allowed"
+          data-cursor="hover"
+        >
+          {status === "sending"
+            ? "Sending…"
+            : status === "success"
+            ? "Sent ✓"
+            : "Send enquiry"}
+          {status === "idle" && <ArrowRight />}
         </button>
       </div>
     </form>
   );
 }
 
-function Field({ name, label, placeholder, type = "text" }: { name: string; label: string; placeholder: string; type?: string }) {
+function Field({ name, label, placeholder, type = "text", required = false }: { name: string; label: string; placeholder: string; type?: string; required?: boolean }) {
   return (
     <label className="bg-abyss-rise px-5 py-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-6 cursor-text focus-within:bg-abyss-mist transition-colors">
       <span className="body-mono text-bone-mute text-[10px] sm:w-28 sm:shrink-0">{label}</span>
@@ -131,18 +200,18 @@ function Field({ name, label, placeholder, type = "text" }: { name: string; labe
         type={type}
         name={name}
         placeholder={placeholder}
-        required
+        required={required}
         className="flex-1 bg-transparent outline-none text-bone placeholder:text-bone-steel text-[15px]"
       />
     </label>
   );
 }
 
-function SelectField({ name, label, options }: { name: string; label: string; options: string[] }) {
+function SelectField({ name, label, options, required = false }: { name: string; label: string; options: string[]; required?: boolean }) {
   return (
     <label className="bg-abyss-rise px-5 py-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-6 cursor-pointer focus-within:bg-abyss-mist transition-colors">
       <span className="body-mono text-bone-mute text-[10px] sm:w-28 sm:shrink-0">{label}</span>
-      <select name={name} required className="flex-1 bg-transparent outline-none text-bone text-[15px] appearance-none cursor-pointer">
+      <select name={name} required={required} defaultValue="" className="flex-1 bg-transparent outline-none text-bone text-[15px] appearance-none cursor-pointer">
         <option value="" className="bg-abyss-rise">Select a service…</option>
         {options.map(o => <option key={o} value={o} className="bg-abyss-rise">{o}</option>)}
       </select>

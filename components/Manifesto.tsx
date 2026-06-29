@@ -7,15 +7,19 @@ import { useTheme } from "@/lib/useTheme";
 export default function Manifesto() {
   const theme = useTheme();
   const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
   const videoScale = useTransform(scrollYProgress, [0, 1], [1.05, 1.18]);
   // Light needs more presence — the marble/water clip is bright already; dark needs the screen-blend kick
   const videoOpacity = useTransform(
     scrollYProgress,
     [0, 0.2, 0.85, 1],
-    theme === "light" ? [0.35, 0.85, 0.85, 0.4] : [0.18, 0.55, 0.55, 0.2]
+    theme === "light" ? [0.35, 0.85, 0.85, 0.4] : [0.18, 0.55, 0.55, 0.2],
   );
-  const videoSrc = theme === "light" ? "/manifesto-loop-light.mp4" : "/manifesto-loop.mp4";
+  const videoSrc =
+    theme === "light" ? "/manifesto-loop-light.mp4" : "/manifesto-loop.mp4";
 
   return (
     <section
@@ -60,23 +64,33 @@ export default function Manifesto() {
         <div className="grid grid-cols-12 gap-y-10 md:gap-8">
           <div className="col-span-12 md:col-span-3">
             <div className="section-label mb-6">
-              <span>Practice · 01</span>
+              <span>Why us?</span>
             </div>
             <div className="hairline-emerald w-12" />
             <p className="mt-6 body-mono text-bone-mute text-[10px] leading-relaxed">
-              A statement, signed by our founding team.<br/>Kochi · 2010
+              A statement, signed by our founding team.
+              <br />
+              Kochi · 2010
             </p>
           </div>
 
           <div className="col-span-12 md:col-span-9">
             <h2 className="font-display text-display-1 text-bone-dim/50 leading-[1.05]">
               {manifesto.map((line, i) => (
-                <Line key={i} index={i} text={line} progress={scrollYProgress} total={manifesto.length} />
+                <Line
+                  key={i}
+                  index={i}
+                  text={line}
+                  progress={scrollYProgress}
+                  total={manifesto.length}
+                />
               ))}
             </h2>
 
             <div className="mt-16 flex items-center gap-6 text-bone-mute">
-              <span className="font-display italic text-emerald2 text-2xl">— Environ Solutions</span>
+              <span className="font-display italic text-emerald2 text-2xl">
+                — Environ Solutions
+              </span>
               <span className="hairline w-32" />
               <span className="body-mono text-[10px]">F-202509</span>
             </div>
@@ -87,7 +101,17 @@ export default function Manifesto() {
   );
 }
 
-function Line({ index, text, progress, total }: { index: number; text: string; progress: any; total: number }) {
+function Line({
+  index,
+  text,
+  progress,
+  total,
+}: {
+  index: number;
+  text: string;
+  progress: any;
+  total: number;
+}) {
   const theme = useTheme();
   const start = (index / total) * 0.7;
   const end = start + 0.3;

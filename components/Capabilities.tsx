@@ -13,15 +13,19 @@ const phases = [
 
 export default function Capabilities() {
   const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end end"],
+  });
 
   return (
     <section ref={ref} className="relative bg-abyss py-20 md:py-24">
       <div className="mx-auto max-w-[1480px] px-6 lg:px-10">
         <div className="mb-8 md:mb-10">
-          <div className="section-label mb-6"><span>Practice · 04</span></div>
           <h2 className="font-display text-display-1 max-w-4xl leading-[0.95]">
-            One team, the <span className="display-italic text-emerald2">whole</span> lifecycle.
+            One team, the{" "}
+            <span className="display-italic text-emerald2">whole</span>{" "}
+            lifecycle.
           </h2>
         </div>
 
@@ -31,7 +35,13 @@ export default function Capabilities() {
             <div className="sticky top-24">
               <div className="relative aspect-[41/40] rounded-md overflow-hidden border border-bone/[0.08]">
                 {phases.map((src, i) => (
-                  <Phase key={src} src={src} i={i} total={phases.length} progress={scrollYProgress} />
+                  <Phase
+                    key={src}
+                    src={src}
+                    i={i}
+                    total={phases.length}
+                    progress={scrollYProgress}
+                  />
                 ))}
                 <div className="absolute inset-0 bg-gradient-to-t from-abyss-deep/60 via-transparent to-transparent" />
                 <div className="absolute top-5 left-5 body-mono text-emerald2 text-[10px]">
@@ -45,7 +55,12 @@ export default function Capabilities() {
           {/* Steps column */}
           <div className="col-span-12 md:col-span-6 space-y-16 md:space-y-32 md:pt-24">
             {capabilities.map((c, i) => (
-              <Step key={c.title} index={i} total={capabilities.length} {...c} />
+              <Step
+                key={c.title}
+                index={i}
+                total={capabilities.length}
+                {...c}
+              />
             ))}
           </div>
         </div>
@@ -54,10 +69,24 @@ export default function Capabilities() {
   );
 }
 
-function Phase({ src, i, total, progress }: { src: string; i: number; total: number; progress: any }) {
+function Phase({
+  src,
+  i,
+  total,
+  progress,
+}: {
+  src: string;
+  i: number;
+  total: number;
+  progress: any;
+}) {
   const start = i / total;
   const end = (i + 1) / total;
-  const opacity = useTransform(progress, [Math.max(0, start - 0.05), start, end, Math.min(1, end + 0.05)], [0, 1, 1, 0]);
+  const opacity = useTransform(
+    progress,
+    [Math.max(0, start - 0.05), start, end, Math.min(1, end + 0.05)],
+    [0, 1, 1, 0],
+  );
   const scale = useTransform(progress, [start, end], [1.05, 1]);
   return (
     <motion.div style={{ opacity, scale }} className="absolute inset-0">
@@ -70,18 +99,32 @@ function Phase({ src, i, total, progress }: { src: string; i: number; total: num
 }
 
 function PhaseLabel({ progress, total }: { progress: any; total: number }) {
-  const idx = useTransform(progress, (v: number) => String(Math.min(total - 1, Math.floor(v * total)) + 1).padStart(2, "0"));
+  const idx = useTransform(progress, (v: number) =>
+    String(Math.min(total - 1, Math.floor(v * total)) + 1).padStart(2, "0"),
+  );
   return (
     <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
       <motion.span className="font-display text-7xl leading-none text-bone tabular">
         {idx}
       </motion.span>
-      <span className="body-mono text-bone-dim text-[10px]">/ {String(total).padStart(2, "0")}</span>
+      <span className="body-mono text-bone-dim text-[10px]">
+        / {String(total).padStart(2, "0")}
+      </span>
     </div>
   );
 }
 
-function Step({ index, total, title, body }: { index: number; total: number; title: string; body: string }) {
+function Step({
+  index,
+  total,
+  title,
+  body,
+}: {
+  index: number;
+  total: number;
+  title: string;
+  body: string;
+}) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
@@ -92,12 +135,15 @@ function Step({ index, total, title, body }: { index: number; total: number; tit
     >
       <div className="flex items-baseline gap-5">
         <span className="body-mono text-emerald2 text-[10px]">
-          {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+          {String(index + 1).padStart(2, "0")} /{" "}
+          {String(total).padStart(2, "0")}
         </span>
         <span className="hairline-emerald flex-1" />
       </div>
       <h3 className="mt-6 font-display text-display-3">{title}</h3>
-      <p className="mt-4 text-bone-dim text-[15px] leading-relaxed max-w-lg">{body}</p>
+      <p className="mt-4 text-bone-dim text-[15px] leading-relaxed max-w-lg">
+        {body}
+      </p>
     </motion.div>
   );
 }

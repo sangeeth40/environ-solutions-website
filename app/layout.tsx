@@ -5,6 +5,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import Cursor from "@/components/Cursor";
 import Nav from "@/components/Nav";
 import Loader from "@/components/Loader";
+import WhatsAppFab from "@/components/WhatsAppFab";
 
 const display = Fraunces({
   subsets: ["latin"],
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Nav />
           <main className="relative">{children}</main>
         </SmoothScroll>
+        <WhatsAppFab />
       </body>
     </html>
   );

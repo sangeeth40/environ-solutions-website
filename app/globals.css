@@ -183,6 +183,116 @@ body {
   to   { transform: translateX(-100%); }
 }
 
+/* Reverse — moves the track from left to right (off-screen → in-view). */
+.marquee-reverse {
+  animation-name: marquee-reverse;
+  animation-duration: 44s;
+}
+@keyframes marquee-reverse {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
+}
+
+/* ============================================================
+ *  WhatsApp floating button (bottom-right)
+ * ============================================================ */
+.whatsapp-fab {
+  display: inline-block;
+  isolation: isolate;
+}
+.whatsapp-face {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: rgb(var(--c-btn-bg));
+  color: rgb(var(--c-btn-fg));
+  box-shadow: 0 12px 28px -10px rgb(var(--c-btn-bg) / 0.55);
+  transition: transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1),
+              box-shadow 280ms ease,
+              background 280ms ease;
+}
+@media (min-width: 768px) {
+  .whatsapp-face { width: 48px; height: 48px; }
+}
+@media (min-width: 1024px) and (orientation: landscape) {
+  .whatsapp-face { width: 56px; height: 56px; }
+}
+/* Scale the WhatsApp glyph in step with the disc so it never feels oversized. */
+.whatsapp-face svg { width: 22px; height: 22px; }
+@media (min-width: 768px) {
+  .whatsapp-face svg { width: 23px; height: 23px; }
+}
+@media (min-width: 1024px) and (orientation: landscape) {
+  .whatsapp-face svg { width: 26px; height: 26px; }
+}
+.whatsapp-fab:hover .whatsapp-face {
+  transform: scale(1.06);
+  background: rgb(var(--c-btn-hover));
+  box-shadow: 0 18px 36px -10px rgb(var(--c-btn-bg) / 0.75);
+}
+.whatsapp-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgb(var(--c-btn-bg) / 0.55);
+  z-index: 0;
+  animation: whatsapp-pulse-anim 2.6s ease-out infinite;
+}
+@keyframes whatsapp-pulse-anim {
+  0%   { transform: scale(0.85); opacity: 0.55; }
+  70%  { transform: scale(1.55); opacity: 0; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+.whatsapp-tooltip {
+  position: absolute;
+  right: 68px;
+  top: 50%;
+  transform: translateY(-50%) translateX(8px);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgb(var(--c-bg-deep));
+  color: rgb(var(--c-fg));
+  border: 1px solid rgb(var(--c-fg) / 0.12);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 10px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease, transform 240ms ease;
+}
+.whatsapp-fab:hover .whatsapp-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Client logo tiles — each logo sits inside its own white card so the
+   varied JPEG backgrounds (white, red, blue) read as a uniform brand row
+   instead of a noisy collage. */
+.client-tile {
+  border: 1px solid rgb(var(--c-fg) / 0.08);
+  border-radius: 10px;
+  transition: border-color 320ms ease, transform 320ms ease, box-shadow 320ms ease;
+}
+.client-tile:hover {
+  border-color: rgb(var(--c-green) / 0.55);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 32px -16px rgb(var(--c-green) / 0.35);
+}
+.client-logo {
+  filter: saturate(0.9);
+  transition: filter 320ms ease;
+}
+.client-tile:hover .client-logo {
+  filter: saturate(1);
+}
+
 /* Buttons */
 .btn-emerald {
   position: relative;
@@ -310,8 +420,9 @@ body {
  *  THEME-AWARE VEILS (replace baked rgba() gradients)
  * ============================================================ */
 
-/* Hero — dark mode: poster shows crystal-clear. Only a hairline bottom
-   seam-fade so the section bleeds cleanly into Manifesto below. */
+/* Hero — dark mode: poster shows crystal-clear. The only fade is a TINY
+   transition at the very bottom edge so the section bleeds into Manifesto
+   without a visible seam. No vignette, no horizontal wash, no center fog. */
 .veil-vignette {
   background: transparent;
 }
@@ -319,8 +430,7 @@ body {
   background: linear-gradient(
     to bottom,
     transparent,
-    transparent 82%,
-    rgb(var(--c-bg) / 0.55) 95%,
+    transparent 95%,
     rgb(var(--c-bg))
   );
 }
